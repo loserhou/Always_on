@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Always-On AI 随身硬件与 App UI 竞品深度调研报告</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+          },
+          colors: {
+            omi: { 50: '#EEF2FF', 100: '#E0E7FF', 500: '#6366F1', 600: '#4F46E5', 700: '#4338CA' },
+            fieldy: { 50: '#ECFDF5', 100: '#D1FAE5', 500: '#10B981', 600: '#059669', 700: '#047857' },
+            legend: { 50: '#FFFBEB', 100: '#FEF3C7', 500: '#F59E0B', 600: '#D97706', 700: '#B45309' },
+            bee: { 50: '#FEFCE8', 100: '#FEF9C3', 500: '#EAB308', 600: '#CA8A04', 700: '#A16207' },
+          },
+          boxShadow: {
+            'card': '0 1px 3px rgba(15,23,42,0.04), 0 6px 16px -4px rgba(15,23,42,0.05)',
+            'phone': '0 25px 50px -12px rgba(15,23,42,0.18), 0 0 0 1px rgba(15,23,42,0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    /* Custom subtle scrollbar for phone screens */
+    .phone-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .phone-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .phone-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    .phone-frame {
+      border: 8px solid #1E293B;
+      border-radius: 38px;
+      background: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .dynamic-island {
+      width: 82px;
+      height: 22px;
+      background: #0F172A;
+      border-radius: 9999px;
+      position: absolute;
+      top: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+    }
+    .home-indicator {
+      width: 100px;
+      height: 4px;
+      background: #CBD5E1;
+      border-radius: 9999px;
+      margin: 8px auto 6px;
+      flex-shrink: 0;
+    }
+    .single-mode-active .phone-shell {
+      max-width: 380px !important;
+      margin: 0 auto !important;
+    }
+    .single-mode-active .phone-frame {
+      height: 700px !important;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center font-bold text-xs tracking-tight">AI</div>
+        <span class="font-semibold text-sm text-slate-900 hidden sm:inline">Always-On 竞品调研</span>
+        <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">2026.12 版</span>
+      </div>
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium text-slate-600">
+        <a href="#overview" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap transition">概览与格局</a>
+        <a href="#ui-sim" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap transition text-indigo-600 font-semibold">真实 App 界面模拟</a>
+        <a href="#deep-cards" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap transition">四大竞品卡片</a>
+        <a href="#comparison" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap transition">参数与定价表</a>
+        <a href="#blueprint" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap transition">耳机线落地建议</a>
+        <a href="#verification" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap transition text-emerald-600 font-semibold">数据核实 ✅</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+
+    <!-- 1. Hero Overview & 2026 Industry Shakeup -->
+    <section id="overview" class="space-y-6">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200 shadow-xs text-xs font-medium text-slate-600">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          调研基准日：2026年12月30日 · 聚焦个人穿戴式全天上下文 AI
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.15]">
+          2026 Always-On AI 随身硬件与<br class="hidden sm:block"> App UI 竞品深度调研报告
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+          深度拆解 <span class="font-semibold text-omi-600">Omi</span>、<span class="font-semibold text-fieldy-600">Fieldy</span>、<span class="font-semibold text-legend-600">Legend One</span> 与 <span class="font-semibold text-bee-600">Amazon Bee</span> 的产品定位、硬件定价、隐私策略与手机 App 真实落地界面，为耳机线中文 UI 定版提供直接可抄的参考。
+        </p>
+      </div>
+
+      <!-- Key Metrics Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-card">
+          <div class="text-xs font-medium text-slate-500">核心在售标杆</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-slate-900">4 款</span>
+            <span class="text-xs text-slate-500">差异化路径清晰</span>
+          </div>
+          <div class="mt-2 flex gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-omi-600" title="Omi"></span>
+            <span class="w-3 h-3 rounded-full bg-fieldy-600" title="Fieldy"></span>
+            <span class="w-3 h-3 rounded-full bg-legend-600" title="Legend One"></span>
+            <span class="w-3 h-3 rounded-full bg-bee-600" title="Bee"></span>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-card">
+          <div class="text-xs font-medium text-slate-500">硬件定价区间</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-slate-900">$74.99 – $499</span>
+          </div>
+          <div class="mt-2 text-xs text-slate-500">巨头下压入门价，独立厂走向高客单 Agent</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-card">
+          <div class="text-xs font-medium text-slate-500">隐私主流共识</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-slate-900">转写即删</span>
+          </div>
+          <div class="mt-2 text-xs text-slate-500">默认不长期存全天原音，配备物理静音/指示灯</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-card">
+          <div class="text-xs font-medium text-slate-500">交互收敛方向</div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span class="text-2xl font-bold text-slate-900">低噪审批流</span>
+          </div>
+          <div class="mt-2 text-xs text-slate-500">告别长篇流水账，转向卡片+原话溯源确认</div>
+        </div>
+      </div>
+
+      <!-- 2026 Industry Shakeup Alert -->
+      <div class="rounded-2xl bg-amber-50/90 border border-amber-200/80 p-4 sm:p-5 flex flex-col sm:flex-row gap-3 sm:items-start">
+        <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 font-bold text-sm">⚡</div>
+        <div class="space-y-1 text-sm text-amber-950/90 leading-relaxed">
+          <div class="font-semibold text-amber-950">2025–2026 行业大洗牌提醒</div>
+          <p>
+            • <strong>Limitless Pendant</strong> 已于 2025 年 12 月被 <strong>Meta 收购</strong>并停售新机（✅ CNBC 2025-12-05 报道核实），现有用户 2026 年底过渡期即将结束；<br class="hidden sm:inline">
+            • <strong>Bee</strong> 于 2025 年被 <strong>亚马逊（Amazon）收购</strong>（✅ 2025-09-04 完成交割），并在 2026 年推出新款 <strong>Bee Frontier</strong>（$74.99），主打更克制的一键启停与个人洞察体验。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive 4-App Mockup Comparison -->
+    <section id="ui-sim" class="space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">核心亮点 · 可交互高保真原型</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">同一真实场景下的 4 款 App 界面横向对比</h2>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>统一测试场景（今天 2026年12月30日）：</strong>① 14:00 Always-on 方案评审会（42分钟）；② 11:15 工位与老李沟通声纹分离（5分钟）；③ 通勤路上的一句闪念。点击手机内按钮可直接体验各家核心交互。
+          </p>
+        </div>
+
+        <!-- View Mode Switcher -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-200/70 border border-slate-200 self-start lg:self-auto shrink-0">
+          <button id="btn-grid-mode" onclick="setSimMode('grid')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-900 shadow-xs">
+            并排四屏全景对比
+          </button>
+          <button id="btn-single-mode" onclick="setSimMode('single')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+            单机大图深度体验
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Mode Brand Tabs (hidden in grid mode) -->
+      <div id="single-tabs" class="hidden flex justify-center gap-2 flex-wrap">
+        <button onclick="selectSinglePhone('omi')" data-tab="omi" class="single-tab-btn px-4 py-2 rounded-xl text-xs font-semibold border transition bg-omi-600 text-white border-omi-600 shadow-xs">Omi 紫蓝</button>
+        <button onclick="selectSinglePhone('fieldy')" data-tab="fieldy" class="single-tab-btn px-4 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50">Fieldy 翠绿</button>
+        <button onclick="selectSinglePhone('legend')" data-tab="legend" class="single-tab-btn px-4 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50">Legend One 琥珀橙</button>
+        <button onclick="selectSinglePhone('bee')" data-tab="bee" class="single-tab-btn px-4 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50">Amazon Bee 暖黄</button>
+      </div>
+
+      <!-- Phones Container -->
+      <div id="phones-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-start">
+
+        <!-- PHONE 1: OMI -->
+        <div id="shell-omi" class="phone-shell space-y-3 w-full max-w-[340px] mx-auto">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-omi-600"></span>
+              <span class="font-bold text-sm text-slate-900">1. Omi</span>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-omi-50 text-omi-700">全天切片 + 今日回顾 + 脑图</span>
+          </div>
+
+          <div class="phone-frame shadow-phone h-[610px]">
+            <div class="dynamic-island"></div>
+            <!-- Status Bar -->
+            <div class="flex justify-between items-center px-6 pt-2.5 pb-1.5 text-[11px] font-semibold text-slate-900 shrink-0">
+              <span>9:41</span>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 17h2v4H2v-4zm4-5h2v9H6v-9zm4-4h2v13h-2V8zm4-4h2v17h-2V4zm4-2h2v19h-2V2z"/></svg>
+                <svg class="w-4 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17 6H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm3 3h1v6h-1V9z"/></svg>
+              </div>
+            </div>
+
+            <!-- App Header -->
+            <div class="px-4 py-2 flex items-center justify-between border-b border-slate-100 shrink-0 bg-white">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-500 text-base leading-none">≡</span>
+                <span class="font-bold text-sm text-slate-900">Omi</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xs transition" title="搜索">🔍</button>
+                <button onclick="toggleOmiBrainMap(true)" class="px-2 h-7 rounded-full bg-omi-50 hover:bg-omi-100 text-omi-700 border border-omi-200 flex items-center gap-1 text-[11px] font-semibold transition" title="打开 Brain Map 记忆脑图">
+                  <span>🧠</span>
+                  <span>脑图</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- App Scrollable Body -->
+            <div class="flex-1 overflow-y-auto phone-scroll px-3.5 py-3 space-y-3 bg-slate-50/70 relative">
+              <!-- Daily Recap Card -->
+              <div class="rounded-2xl bg-gradient-to-br from-omi-600 to-indigo-700 text-white p-3.5 shadow-sm">
+                <div class="flex items-center justify-between text-[11px] font-medium text-indigo-100 mb-1">
+                  <span>✨ Daily Recap · 今日回顾</span>
+                  <span>12/30</span>
+                </div>
+                <p class="text-xs leading-relaxed font-medium">
+                  今天主要推进了耳机 Always-on 方案定稿和声纹测试排期，新增 2 项待办。
+                </p>
+              </div>
+
+              <!-- Tasks -->
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">📋 待办事项 (Tasks)</span>
+                  <span id="omi-task-count" class="text-[10px] font-medium text-omi-600 bg-omi-50 px-1.5 py-0.5 rounded-full">0/2 已完成</span>
+                </div>
+                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer select-none group">
+                  <input type="checkbox" onchange="updateOmiTaskCount()" class="omi-task mt-0.5 rounded border-slate-300 text-omi-600 focus:ring-omi-500">
+                  <span class="group-has-[:checked]:line-through group-has-[:checked]:text-slate-400">周四前发 Always-on 原型给王总</span>
+                </label>
+                <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer select-none group">
+                  <input type="checkbox" onchange="updateOmiTaskCount()" class="omi-task mt-0.5 rounded border-slate-300 text-omi-600 focus:ring-omi-500">
+                  <span class="group-has-[:checked]:line-through group-has-[:checked]:text-slate-400">找老李跑双轨分离测试集</span>
+                </label>
+              </div>
+
+              <!-- Conversations -->
+              <div class="space-y-2">
+                <div class="text-[11px] font-bold text-slate-500 px-1">💬 对话记录 (Conversations)</div>
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-3 space-y-1.5 hover:border-omi-200 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-900">📑 14:00 Always-on 方案评审会</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">确定采用双层展示，暂不存全天原音，周四前向王总同步原型。</p>
+                  <div class="flex items-center justify-between pt-1">
+                    <span class="text-[10px] text-slate-400">42分钟 · 3人参与</span>
+                    <button onclick="showToast('已打开 Omi 完整切片详情与 Jump-to-audio 时间轴')" class="text-[10px] font-semibold text-omi-600 hover:underline">查看详情 →</button>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-3 space-y-1.5 hover:border-omi-200 transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-slate-900">🗣️ 11:15 与老李沟通声纹分离</span>
+                  </div>
+                  <p class="text-[11px] text-slate-600 leading-relaxed">老李周五前反馈切片延迟评估，需先跑双轨测试集。</p>
+                  <div class="text-[10px] text-slate-400 pt-0.5">5分钟 · 工位对话</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Brain Map Overlay (Hidden by default) -->
+            <div id="omi-brain-map" class="hidden absolute inset-0 bg-slate-900/95 z-30 flex flex-col p-4 text-white animate-fade-in">
+              <div class="flex items-center justify-between pt-6 pb-3 border-b border-white/10">
+                <div>
+                  <div class="text-sm font-bold flex items-center gap-1.5">🧠 Brain Map 记忆脑图</div>
+                  <div class="text-[10px] text-indigo-300">2026年12月30日 · 实体关系图谱</div>
+                </div>
+                <button onclick="toggleOmiBrainMap(false)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs">✕</button>
+              </div>
+              <div class="flex-1 flex items-center justify-center relative">
+                <svg viewBox="0 0 280 280" class="w-full max-w-[260px] h-auto">
+                  <!-- Lines -->
+                  <line x1="140" y1="140" x2="70" y2="70" stroke="#818CF8" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>
+                  <line x1="140" y1="140" x2="215" y2="75" stroke="#818CF8" stroke-width="1.5" opacity="0.8"/>
+                  <line x1="140" y1="140" x2="65" y2="210" stroke="#A5B4FC" stroke-width="1.5" opacity="0.7"/>
+                  <line x1="140" y1="140" x2="215" y2="215" stroke="#A5B4FC" stroke-width="1.5" opacity="0.7"/>
+                  <line x1="70" y1="70" x2="215" y2="75" stroke="#6366F1" stroke-width="1" opacity="0.4"/>
+                  <line x1="65" y1="210" x2="215" y2="215" stroke="#6366F1" stroke-width="1" opacity="0.4"/>
+                  <!-- Nodes -->
+                  <g>
+                    <circle cx="140" cy="140" r="26" fill="#4F46E5" stroke="#C7D2FE" stroke-width="2"/>
+                    <text x="140" y="144" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">我</text>
+                  </g>
+                  <g>
+                    <circle cx="70" cy="70" r="22" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
+                    <text x="70" y="74" text-anchor="middle" fill="#E0E7FF" font-size="10" font-weight="600">王总</text>
+                  </g>
+                  <g>
+                    <circle cx="215" cy="75" r="22" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
+                    <text x="215" y="79" text-anchor="middle" fill="#E0E7FF" font-size="10" font-weight="600">老李</text>
+                  </g>
+                  <g>
+                    <circle cx="65" cy="210" r="28" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.5"/>
+                    <text x="65" y="208" text-anchor="middle" fill="#C7D2FE" font-size="8.5" font-weight="600">Always-on</text>
+                    <text x="65" y="219" text-anchor="middle" fill="#C7D2FE" font-size="8.5" font-weight="600">原型</text>
+                  </g>
+                  <g>
+                    <circle cx="215" cy="215" r="28" fill="#1E1B4B" stroke="#6366F1" stroke-width="1.5"/>
+                    <text x="215" y="213" text-anchor="middle" fill="#C7D2FE" font-size="8.5" font-weight="600">双轨分离</text>
+                    <text x="215" y="224" text-anchor="middle" fill="#C7D2FE" font-size="8.5" font-weight="600">测试集</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="text-[11px] text-slate-300 bg-white/5 rounded-xl p-3 border border-white/10 leading-relaxed mb-4">
+                💡 <strong>关系洞察：</strong>你今日与「老李」的声纹技术协作权重上升，关键交付物「Always-on 原型」关联「王总」周四截止节点。
+              </div>
+            </div>
+
+            <!-- Bottom Input Bar -->
+            <div class="px-3 pt-2 pb-1 bg-white border-t border-slate-100 shrink-0">
+              <div class="flex items-center gap-2 bg-slate-100 rounded-full px-3 py-1.5">
+                <span class="text-xs">💬</span>
+                <input type="text" placeholder="Ask Omi：问任何历史记忆..." class="bg-transparent text-[11px] text-slate-700 placeholder-slate-400 focus:outline-none flex-1 min-w-0">
+                <button onclick="showToast('Ask Omi 语音检索已就绪')" class="w-6 h-6 rounded-full bg-omi-600 text-white flex items-center justify-center text-[10px]">🎤</button>
+              </div>
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE 2: FIELDY -->
+        <div id="shell-fieldy" class="phone-shell space-y-3 w-full max-w-[340px] mx-auto">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-fieldy-600"></span>
+              <span class="font-bold text-sm text-slate-900">2. Fieldy</span>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-fieldy-50 text-fieldy-700">默认逐字稿 + 按需选模板</span>
+          </div>
+
+          <div class="phone-frame shadow-phone h-[610px]">
+            <div class="dynamic-island"></div>
+            <!-- Status Bar -->
+            <div class="flex justify-between items-center px-6 pt-2.5 pb-1.5 text-[11px] font-semibold text-slate-900 shrink-0">
+              <span>9:41</span>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 17h2v4H2v-4zm4-5h2v9H6v-9zm4-4h2v13h-2V8zm4-4h2v17h-2V4zm4-2h2v19h-2V2z"/></svg>
+                <svg class="w-4 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17 6H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm3 3h1v6h-1V9z"/></svg>
+              </div>
+            </div>
+
+            <!-- FIELDY VIEW 1: Home List -->
+            <div id="fieldy-home-view" class="flex-1 flex flex-col min-h-0">
+              <div class="px-4 py-2 flex items-center justify-between border-b border-slate-100 shrink-0 bg-white">
+                <span class="font-bold text-sm text-slate-900">Fieldy · 2026年12月</span>
+                <span class="text-[10px] font-medium text-fieldy-700 bg-fieldy-50 px-2 py-0.5 rounded-full">HIPAA 合规</span>
+              </div>
+              <div class="flex-1 overflow-y-auto phone-scroll px-3.5 py-3 space-y-2.5 bg-slate-50/60">
+                <div class="text-[10px] text-slate-500 px-1">默认只显示「标题+日期+状态」，避免全天无差别摘要噪音。点击第一条进入详情：</div>
+
+                <button onclick="openFieldyDetail()" class="w-full text-left bg-white rounded-2xl border-2 border-fieldy-500/70 p-3.5 shadow-xs hover:bg-fieldy-50/30 transition group">
+                  <div class="flex items-start justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-900 group-hover:text-fieldy-700">14:00 Always-on 方案评审会</span>
+                    <span class="text-[10px] font-semibold text-fieldy-600 shrink-0">点击查看 ›</span>
+                  </div>
+                  <div class="mt-1.5 flex items-center gap-2 text-[10px] text-slate-500">
+                    <span>12月30日</span>
+                    <span>•</span>
+                    <span>42分钟</span>
+                    <span class="px-1.5 py-0.5 rounded bg-fieldy-50 text-fieldy-700 font-medium">已转写</span>
+                  </div>
+                </button>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5">
+                  <div class="text-xs font-semibold text-slate-800">11:15 与老李沟通声纹分离</div>
+                  <div class="mt-1.5 flex items-center gap-2 text-[10px] text-slate-500">
+                    <span>12月30日</span>
+                    <span>•</span>
+                    <span>5分钟</span>
+                    <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">仅逐字稿</span>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-3.5 opacity-80">
+                  <div class="text-xs font-medium text-slate-500">08:40 通勤路途中</div>
+                  <div class="mt-1.5 flex items-center gap-2 text-[10px] text-slate-400">
+                    <span>12月30日</span>
+                    <span>•</span>
+                    <span>18分钟</span>
+                    <span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">未检测到语音</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FIELDY VIEW 2: Meeting Detail -->
+            <div id="fieldy-detail-view" class="hidden flex-1 flex flex-col min-h-0 animate-fade-in">
+              <div class="px-3.5 py-2 flex items-center justify-between border-b border-slate-100 shrink-0 bg-white">
+                <button onclick="closeFieldyDetail()" class="text-xs font-semibold text-slate-600 hover:text-slate-900 flex items-center gap-0.5">‹ 返回</button>
+                <span class="text-xs font-bold text-slate-900 truncate max-w-[165px]">Always-on 方案评审会</span>
+                <button onclick="showToast('已生成外部分享页链接：摘要 + 默认折叠原始逐字稿')" class="w-7 h-7 rounded-full bg-fieldy-50 text-fieldy-700 hover:bg-fieldy-100 flex items-center justify-center text-xs font-bold" title="生成分享页">↗</button>
+              </div>
+
+              <!-- Tabs -->
+              <div class="px-3.5 pt-2.5 pb-2 bg-white border-b border-slate-100 shrink-0">
+                <div class="grid grid-cols-2 p-0.5 rounded-lg bg-slate-100 text-xs font-semibold">
+                  <button id="fieldy-tab-summary" onclick="switchFieldyTab('summary')" class="py-1 rounded-md bg-white text-fieldy-700 shadow-xs transition">摘要 (按需生成)</button>
+                  <button id="fieldy-tab-transcript" onclick="switchFieldyTab('transcript')" class="py-1 rounded-md text-slate-500 hover:text-slate-800 transition">逐字稿 (默认可见)</button>
+                </div>
+              </div>
+
+              <div class="flex-1 overflow-y-auto phone-scroll px-3.5 py-3 space-y-3 bg-slate-50/60">
+                <!-- Summary Pane -->
+                <div id="fieldy-pane-summary" class="space-y-3">
+                  <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                    <span class="text-[11px] font-medium text-slate-500 shrink-0">模板：</span>
+                    <select id="fieldy-template-select" onchange="updateFieldyTemplate()" class="text-[11px] font-semibold text-fieldy-700 bg-fieldy-50 border border-fieldy-200 rounded-lg px-2 py-1 focus:outline-none w-full">
+                      <option value="meeting">标准会议纪要</option>
+                      <option value="sales">销售跟进</option>
+                      <option value="medical">医疗记录</option>
+                      <option value="standup">每日站会</option>
+                    </select>
+                  </div>
+
+                  <div id="fieldy-summary-content" class="bg-white rounded-2xl border border-slate-200/80 p-3.5 space-y-2.5 text-xs text-slate-700 leading-relaxed">
+                    <!-- Dynamic content injected by JS -->
+                  </div>
+
+                  <!-- Collapsible Transcript -->
+                  <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden">
+                    <button onclick="toggleFieldyFold()" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                      <span id="fieldy-fold-label">▸ 展开完整逐字稿 (已区分说话人)</span>
+                      <span class="text-[10px] text-slate-400">分享时默认折叠</span>
+                    </button>
+                    <div id="fieldy-fold-body" class="hidden px-3.5 pb-3 pt-1 border-t border-slate-100 space-y-2 text-[11px] text-slate-600">
+                      <div><strong class="text-slate-800">我 (14:04):</strong> 我觉得全天不要存成一篇超级长纪要，噪音太大了，直接用双层结构吧。</div>
+                      <div><strong class="text-slate-800">王总 (14:12):</strong> 同意，而且隐私上默认转写后就删原始音频。周四六点前把原型发我。</div>
+                      <div><strong class="text-slate-800">老李 (14:28):</strong> 声纹分离的双轨测试集我这边周五前反馈切片延迟评估。</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Transcript Pane -->
+                <div id="fieldy-pane-transcript" class="hidden space-y-2.5 text-[11px] text-slate-700">
+                  <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+                    <div class="font-bold text-slate-900 mb-0.5">我 · 14:04</div>
+                    我觉得全天不要存成一篇超级长纪要，噪音太大了，直接用双层结构吧，普通闲聊只留一句话。
+                  </div>
+                  <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+                    <div class="font-bold text-slate-900 mb-0.5">王总 · 14:12</div>
+                    同意，而且隐私上默认转写后就删原始音频。你周四六点前把原型发我看看。
+                  </div>
+                  <div class="bg-white p-3 rounded-xl border border-slate-200/80">
+                    <div class="font-bold text-slate-900 mb-0.5">老李 · 14:28</div>
+                    声纹分离的双轨测试集我这边周五前反馈切片延迟评估，明天上午先跑一轮。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Input Bar -->
+            <div class="px-3 pt-2 pb-1 bg-white border-t border-slate-100 shrink-0">
+              <div class="flex items-center gap-2 bg-slate-100 rounded-full px-3 py-1.5">
+                <input type="text" placeholder="针对这段对话提问 (Ask AI)..." class="bg-transparent text-[11px] text-slate-700 placeholder-slate-400 focus:outline-none flex-1 min-w-0">
+                <button onclick="showToast('Fieldy AI 已准备就绪')" class="text-[11px] font-bold text-fieldy-600 px-1.5">发送</button>
+              </div>
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE 3: LEGEND ONE -->
+        <div id="shell-legend" class="phone-shell space-y-3 w-full max-w-[340px] mx-auto">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-legend-600"></span>
+              <span class="font-bold text-sm text-slate-900">3. Legend One</span>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-legend-50 text-legend-700">Agent 待审批草稿流</span>
+          </div>
+
+          <div class="phone-frame shadow-phone h-[610px]">
+            <div class="dynamic-island"></div>
+            <!-- Status Bar -->
+            <div class="flex justify-between items-center px-6 pt-2.5 pb-1.5 text-[11px] font-semibold text-slate-900 shrink-0">
+              <span>9:41</span>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 17h2v4H2v-4zm4-5h2v9H6v-9zm4-4h2v13h-2V8zm4-4h2v17h-2V4zm4-2h2v19h-2V2z"/></svg>
+                <svg class="w-4 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17 6H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm3 3h1v6h-1V9z"/></svg>
+              </div>
+            </div>
+
+            <!-- App Header -->
+            <div class="px-4 py-2 flex items-center justify-between border-b border-slate-100 shrink-0 bg-white">
+              <span class="font-bold text-sm text-slate-900">Legend One</span>
+              <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 已连接 (静默)
+              </span>
+            </div>
+
+            <!-- Body -->
+            <div class="flex-1 overflow-y-auto phone-scroll px-3.5 py-3 space-y-3 bg-slate-50/70">
+              <div class="flex items-center justify-between px-0.5">
+                <span class="text-xs font-bold text-slate-800">⏳ 待你确认 (Drafts)</span>
+                <span class="text-[10px] text-legend-700 font-medium">不点头绝不发出</span>
+              </div>
+
+              <!-- Draft Card 1: Gmail -->
+              <div id="legend-draft-1" class="bg-white rounded-2xl border border-legend-200 p-3.5 space-y-2.5 shadow-xs transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-900">📧 Gmail 草稿 · 给王总</span>
+                  <span id="legend-status-1" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-legend-50 text-legend-700">待审批</span>
+                </div>
+                <div class="text-[11px] bg-amber-50/80 border-l-2 border-legend-500 px-2.5 py-1.5 text-slate-700 italic">
+                  你刚说：“周四六点前把原型发你”
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  <strong>主题：</strong>Always-on 纪要原型（V1）
+                </div>
+                <div id="legend-actions-1" class="flex items-center gap-2 pt-0.5">
+                  <button onclick="handleLegendAction(1, 'sent')" class="flex-1 py-1.5 rounded-xl bg-legend-600 hover:bg-legend-700 text-white text-[11px] font-semibold transition">同意发送</button>
+                  <button onclick="showToast('已打开草稿编辑框')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">编辑</button>
+                  <button onclick="handleLegendAction(1, 'dismiss')" class="w-7 h-7 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 text-xs font-bold">×</button>
+                </div>
+              </div>
+
+              <!-- Draft Card 2: Calendar -->
+              <div id="legend-draft-2" class="bg-white rounded-2xl border border-slate-200/80 p-3.5 space-y-2.5 shadow-xs transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-900">📅 日历日程 · 周五 12:00</span>
+                  <span id="legend-status-2" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-legend-50 text-legend-700">待审批</span>
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  与老李确认流式切片延迟评估（工位/线上）
+                </div>
+                <div id="legend-actions-2" class="flex items-center gap-2 pt-0.5">
+                  <button onclick="handleLegendAction(2, 'added')" class="flex-1 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition">添加日程</button>
+                  <button onclick="showToast('已打开日程时间调整')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-medium">编辑</button>
+                  <button onclick="handleLegendAction(2, 'dismiss')" class="w-7 h-7 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-500 text-xs font-bold">×</button>
+                </div>
+              </div>
+
+              <!-- Recap -->
+              <div class="bg-white rounded-2xl border border-slate-200/80 p-3 space-y-1.5">
+                <div class="text-xs font-bold text-slate-800">📝 今日回顾 (Recap & To-dos)</div>
+                <ul class="text-[11px] text-slate-600 space-y-1">
+                  <li>• 已记录 3 段对话（原音同步后已删）</li>
+                  <li>• 待办：2 项 &nbsp;• 关键决定：2 项</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Voice Bar -->
+            <div class="px-3 pt-2 pb-1 bg-white border-t border-slate-100 shrink-0">
+              <button onclick="showToast('Personal Orbit 扬声器播报：“王总要求采用双层结构，周四六点前看原型。”')" class="w-full flex items-center gap-2 bg-legend-50 hover:bg-legend-100/70 border border-legend-200 rounded-full px-3 py-1.5 text-left transition">
+                <span class="text-xs">🎧</span>
+                <span class="text-[11px] font-medium text-legend-900 truncate">语音快问：“刚才王总对原型提了啥？”</span>
+              </button>
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PHONE 4: BEE -->
+        <div id="shell-bee" class="phone-shell space-y-3 w-full max-w-[340px] mx-auto">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-bee-600"></span>
+              <span class="font-bold text-sm text-slate-900">4. Amazon Bee</span>
+            </div>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-bee-50 text-bee-700">轻量个人要点 + 洞察</span>
+          </div>
+
+          <div class="phone-frame shadow-phone h-[610px]">
+            <div class="dynamic-island"></div>
+            <!-- Status Bar -->
+            <div class="flex justify-between items-center px-6 pt-2.5 pb-1.5 text-[11px] font-semibold text-slate-900 shrink-0">
+              <span>9:41</span>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M2 17h2v4H2v-4zm4-5h2v9H6v-9zm4-4h2v13h-2V8zm4-4h2v17h-2V4zm4-2h2v19h-2V2z"/></svg>
+                <svg class="w-4 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17 6H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm3 3h1v6h-1V9z"/></svg>
+              </div>
+            </div>
+
+            <!-- App Header -->
+            <div class="px-4 py-2 flex items-center justify-between border-b border-slate-100 shrink-0 bg-white">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">🐝</span>
+                <span class="font-bold text-sm text-slate-900">Bee</span>
+              </div>
+              <button class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full">12月30日 ▾</button>
+            </div>
+
+            <!-- Body -->
+            <div class="flex-1 overflow-y-auto phone-scroll px-3.5 py-3 space-y-3 bg-[#FFFEF8]">
+              <!-- Insights -->
+              <div class="bg-bee-50 rounded-2xl border border-bee-200/80 p-3.5 space-y-1.5">
+                <div class="text-xs font-bold text-bee-900 flex items-center gap-1">💡 今日洞察 (Insights)</div>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  你今天大部分专注时间都在讨论新产品方案，和“<strong>老李</strong>”的协作频率比上周明显增加。
+                </p>
+              </div>
+
+              <!-- Takeaways -->
+              <div class="bg-white rounded-2xl border border-slate-200/70 p-3.5 space-y-2">
+                <div class="text-xs font-bold text-slate-800">✨ 对话要点 (Takeaways)</div>
+                <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                  <li class="flex gap-1.5"><span class="text-bee-600">•</span><span>下午的评审会敲定了双层纪要方向</span></li>
+                  <li class="flex gap-1.5"><span class="text-bee-600">•</span><span>你倾向于先保证准确率，再扩充功能</span></li>
+                </ul>
+              </div>
+
+              <!-- To-dos -->
+              <div class="bg-white rounded-2xl border border-slate-200/70 p-3.5 space-y-2.5">
+                <div class="text-xs font-bold text-slate-800">✅ 建议待办 (To-dos)</div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="bee-todo-text-1" class="text-slate-700">○ 周四前发原型图给王总</span>
+                  <button id="bee-todo-btn-1" onclick="confirmBeeTodo(1)" class="px-2.5 py-1 rounded-lg bg-bee-100 hover:bg-bee-200 text-bee-800 text-[10px] font-bold shrink-0 transition">确认</button>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span id="bee-todo-text-2" class="text-slate-700">○ 跟进老李的测试集进度</span>
+                  <button id="bee-todo-btn-2" onclick="confirmBeeTodo(2)" class="px-2.5 py-1 rounded-lg bg-bee-100 hover:bg-bee-200 text-bee-800 text-[10px] font-bold shrink-0 transition">确认</button>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-slate-50 border border-slate-200/70 p-2.5 text-[10px] text-slate-500 flex items-center justify-between">
+                <span>🟢 麦克风：手动一键启停</span>
+                <span>内存处理即删</span>
+              </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="px-3 pt-2 pb-1 bg-white border-t border-slate-100 shrink-0">
+              <div class="flex items-center gap-2 bg-slate-100 rounded-full px-3 py-1.5">
+                <span class="text-xs">🔍</span>
+                <input type="text" placeholder="搜索记忆、人物或过去聊过的话" class="bg-transparent text-[11px] text-slate-700 placeholder-slate-400 focus:outline-none flex-1 min-w-0">
+              </div>
+              <div class="home-indicator"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. Deep Competitor Cards -->
+    <section id="deep-cards" class="space-y-6">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">基于真实 2026 数据</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">四大核心竞品深度卡片</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Omi Card -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden flex flex-col">
+          <div class="h-1.5 bg-omi-600"></div>
+          <div class="p-6 flex-1 flex flex-col space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Omi</h3>
+                <p class="text-xs font-medium text-omi-600 mt-0.5">开源软硬件标杆 · 极客与生态之王</p>
+              </div>
+              <a href="https://www.omi.me/" target="_blank" rel="noopener" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 hover:text-omi-600 hover:border-omi-200 transition">omi.me ↗</a>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <div><span class="text-slate-400 block">硬件价格</span><span class="font-semibold text-slate-900">$129</span> <span class="text-slate-500">(腕带/充电器 $29.99 · 官网首页促销 $109)</span></div>
+              <div><span class="text-slate-400 block">订阅方案</span><span class="font-semibold text-slate-900">免费版 (转写/回顾/待办)</span> + Pro $29.99/月 或 $269/年</div>
+            </div>
+            <ul class="text-sm text-slate-600 space-y-2 leading-relaxed flex-1">
+              <li><strong class="text-slate-800">硬件配置：</strong>双麦、2–3天续航、离线录音同步、25+ 语言；Omi Glass 眼镜版为早期开发者套件，当前官网在售产品线（Omi / Omi Enterprise / 腕带 / 充电器）未见。</li>
+              <li><strong class="text-slate-800">核心亮点：</strong>Daily Recap + Brain Map 记忆脑图 + Jump-to-audio；Apple Watch 录音 / 应用市场 / API + MCP Server 生态，可自选转写引擎、一键创建 AI 应用。</li>
+              <li><strong class="text-slate-800">隐私策略：</strong>TLS / AES-256 加密 + SOC 2 / HIPAA，软硬件开源，支持完全本地化运行。</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Fieldy Card -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden flex flex-col">
+          <div class="h-1.5 bg-fieldy-600"></div>
+          <div class="p-6 flex-1 flex flex-col space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Fieldy</h3>
+                <p class="text-xs font-medium text-fieldy-600 mt-0.5">低噪音按需摘要与企业合规专家</p>
+              </div>
+              <a href="https://www.fieldy.ai/" target="_blank" rel="noopener" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 hover:text-fieldy-600 hover:border-fieldy-200 transition">fieldy.ai ↗</a>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <div><span class="text-slate-400 block">硬件型号</span><span class="font-semibold text-slate-900">Fieldy 3</span> <span class="text-slate-500">(最长 7 天续航 ⚠️待核)</span></div>
+              <div><span class="text-slate-400 block">订阅方案</span><span class="font-semibold text-slate-900">免费 (150分/月)</span> + Unlimited ($169/年) <span class="text-amber-600 font-medium">⚠️待核</span></div>
+            </div>
+            <ul class="text-sm text-slate-600 space-y-2 leading-relaxed flex-1">
+              <li><strong class="text-slate-800">硬件配置：</strong>USB-C、防泼溅 (IP65 等级)、Privacy Light 提示灯，支持手动启停上限 6 小时。</li>
+              <li><strong class="text-slate-800">核心亮点：</strong>默认只出「标题+逐字稿」，点击选模板才生成摘要，可生成外部分享页；支持 100+ 语言、95%+ 准确率宣称。</li>
+              <li><strong class="text-slate-800">隐私策略：</strong>转写完成后立即删除音频，支持 HIPAA 合规（20 台以上可签 BAA）。<span class="text-amber-600">（HIPAA/BAA 细节暂无法在线核验）</span></li>
+            </ul>
+            <div class="text-[11px] text-slate-500 bg-slate-50 rounded-xl p-2.5 border border-slate-100 leading-relaxed">
+              ✔ 已核实（2026-12-30，App Store / 官网）：公司 Field Labs Inc.，iOS 版本 2.54（2026-12-28 更新），评分 4.7（1,689 评分）；按需模板摘要、说话人逐字稿、外部分享链接、ChatGPT/Claude 连接均为真实功能。定价与硬件参数因官网为动态渲染页面，暂无法在线核验。
+            </div>
+          </div>
+        </article>
+
+        <!-- Legend One Card -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden flex flex-col">
+          <div class="h-1.5 bg-legend-600"></div>
+          <div class="p-6 flex-1 flex flex-col space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Legend One</h3>
+                <p class="text-xs font-medium text-legend-600 mt-0.5">最强 Agent 联动与 ADHD 友好型吊坠</p>
+              </div>
+              <a href="https://legendmemory.ai/" target="_blank" rel="noopener" class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 text-slate-600 hover:text-legend-600 hover:border-legend-200 transition">legendmemory.ai ↗</a>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <div><span class="text-slate-400 block">硬件价格</span><span class="font-semibold text-slate-900">$499</span> <span class="text-slate-500">(含首年会员)</span></div>
+              <div><span class="text-slate-400 block">续费价格</span><span class="font-semibold text-slate-900">$499 / 年</span> <span class="text-slate-500">(同价续费，含无限 AI 处理 / 年度硬件升级 / Legend Care)</span></div>
+            </div>
+            <ul class="text-sm text-slate-600 space-y-2 leading-relaxed flex-1">
+              <li><strong class="text-slate-800">硬件配置：</strong>胸前佩戴、三麦克风 + 说话人分离 (150+ 语言)、标配 Halo 指示灯、2 天连续 / 5 天待机续航、USB-C 约 2 小时充满、防泼溅（非防水）。<span class="text-amber-600">（Personal Orbit 扬声器、触觉震动为官网动态页描述，暂无法在线核验）</span></li>
+              <li><strong class="text-slate-800">核心亮点：</strong>“帮你干活的 AI 队友”，将全天上下文交给 Claude / Meta AI / ChatGPT / Grok，直接生成 Gmail / Slack / 日历待审批草稿。</li>
+              <li><strong class="text-slate-800">隐私策略：</strong>不保存、不回放原始音频，仅保留转写文字。</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Bee Card -->
+        <article class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden flex flex-col">
+          <div class="h-1.5 bg-bee-600"></div>
+          <div class="p-6 flex-1 flex flex-col space-y-4">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg font-bold text-slate-900">Bee Frontier <span class="text-xs font-normal text-slate-400">/ Amazon Bee</span></h3>
+                <p class="text-xs font-medium text-bee-600 mt-0.5">亚马逊收购后的高性价比轻量个人助理</p>
+              </div>
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-bee-50 border border-bee-200 text-bee-800">Amazon 在售</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 rounded-xl p-3 border border-slate-100">
+              <div><span class="text-slate-400 block">硬件价格</span><span class="font-semibold text-slate-900">$74.99</span> <span class="text-slate-500">(替代旧款 $49.99)</span></div>
+              <div><span class="text-slate-400 block">订阅方案</span><span class="font-semibold text-slate-900">Basic 免费 (14天历史)</span> / Pro $99.99/年 或 $11.99/月 (新机含30天试用)</div>
+            </div>
+            <ul class="text-sm text-slate-600 space-y-2 leading-relaxed flex-1">
+              <li><strong class="text-slate-800">硬件配置：</strong>腕带/夹持两用、双麦克风降噪、IP67 防水、最长 7 天续航、40+ 语言、绿灯提示；已取消默认全天常开（改为一键启停，支持静音 5 分钟至 24 小时自动关麦）。另有 2026 新品 <strong>Bee Eclipse</strong>（$99.99）：通话双端 + 面谈环境声捕获，3 周续航、4.6mm 厚。</li>
+              <li><strong class="text-slate-800">核心亮点：</strong>极轻量的要点（Takeaways）、个人习惯洞察（Insights）与人际关系学习，无职场压迫感。</li>
+              <li><strong class="text-slate-800">隐私策略：</strong>音频在内存中处理并立即删除（但归属亚马逊仍引发部分用户对数据归属的讨论）。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Full Comparison Table -->
+    <section id="comparison" class="space-y-6">
+      <div class="space-y-2">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">横向全景速查</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">全维度参数、定价与 UX 对比表</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[780px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                <th class="py-3.5 px-4 font-bold w-40">对比维度</th>
+                <th class="py-3.5 px-4 font-bold text-omi-700">Omi</th>
+                <th class="py-3.5 px-4 font-bold text-fieldy-700">Fieldy (Fieldy 3)</th>
+                <th class="py-3.5 px-4 font-bold text-legend-700">Legend One</th>
+                <th class="py-3.5 px-4 font-bold text-bee-700">Bee Frontier</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-600">
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">归属与状态</td>
+                <td class="py-3 px-4">独立开源团队 · 在售</td>
+                <td class="py-3 px-4">独立商业团队 · 在售</td>
+                <td class="py-3 px-4">独立团队 · 在售</td>
+                <td class="py-3 px-4">Amazon 收购 · 在售</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">硬件售价</td>
+                <td class="py-3 px-4 font-medium text-slate-900">$129</td>
+                <td class="py-3 px-4 font-medium text-slate-900">订阅制/套餐</td>
+                <td class="py-3 px-4 font-medium text-slate-900">$499 (含首年)</td>
+                <td class="py-3 px-4 font-medium text-slate-900">$74.99</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">订阅定价</td>
+                <td class="py-3 px-4">免费版 + Pro $269/年</td>
+                <td class="py-3 px-4">免费(150分⚠️) / $169年⚠️</td>
+                <td class="py-3 px-4">$499 / 年 (同价续费)</td>
+                <td class="py-3 px-4">免费(14天历史) / $99.99年</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">续航与拾音</td>
+                <td class="py-3 px-4">2–3天 · 双麦离线</td>
+                <td class="py-3 px-4">最长7天 · IP65 ⚠️待核</td>
+                <td class="py-3 px-4">2天连续/5天待机 · 三麦</td>
+                <td class="py-3 px-4">最长7天 · IP67</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">音频留存与隐私</td>
+                <td class="py-3 px-4">加密 / 可本地部署</td>
+                <td class="py-3 px-4">转写后删 / HIPAA</td>
+                <td class="py-3 px-4">不存不回放原音</td>
+                <td class="py-3 px-4">内存处理后即删</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">首页视觉重心</td>
+                <td class="py-3 px-4">Daily Recap + 卡片流</td>
+                <td class="py-3 px-4">纯标题列表(无摘要)</td>
+                <td class="py-3 px-4">待确认操作草稿流</td>
+                <td class="py-3 px-4">要点 + 个人洞察</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">防噪音机制</td>
+                <td class="py-3 px-4">自动切片 + 晚间回顾</td>
+                <td class="py-3 px-4">默认不总结，按需生成</td>
+                <td class="py-3 px-4">原话引用 + 审批防误报</td>
+                <td class="py-3 px-4">一键启停 + 定时静音</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">外部生态联动</td>
+                <td class="py-3 px-4">Apple Health / MCP</td>
+                <td class="py-3 px-4">外部分享链接</td>
+                <td class="py-3 px-4">Gmail / Slack / 日历</td>
+                <td class="py-3 px-4">Amazon 生态整合</td>
+              </tr>
+              <tr class="hover:bg-slate-50/60">
+                <td class="py-3 px-4 font-semibold text-slate-900">典型适用人群</td>
+                <td class="py-3 px-4">极客 / 知识工作者</td>
+                <td class="py-3 px-4">销售 / 医疗 / 会议党</td>
+                <td class="py-3 px-4">高管 / ADHD 行动派</td>
+                <td class="py-3 px-4">大众轻量记录者</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Collapsible Other Competitors Note -->
+        <details class="border-t border-slate-200 bg-slate-50/70 group">
+          <summary class="px-4 py-3 text-xs font-semibold text-slate-700 cursor-pointer select-none flex items-center justify-between hover:bg-slate-100/70">
+            <span>📌 其他值得关注的 2026 竞品动态（点击展开）</span>
+            <span class="text-slate-400 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <div class="px-4 pb-4 pt-1 text-xs text-slate-600 space-y-2 leading-relaxed">
+            <p>• <strong>Limitless Pendant：</strong>已于 2025 年 12 月被 Meta 收购并停售新机（✅ 已核实：CNBC 2025-12-05 报道），现有用户过渡期将于 2026 年底结束；Legend 官网已上线 Limitless 置换（Trade-In）计划承接其用户。</p>
+            <p>• <strong>Plaud NotePin S：</strong>✅ $179、112 种语言已核实（含 Starter 300 分钟/月转写额度、最长 20 小时连续录音）；按键录音会议专精产品，强项在于结构化会议纪要而非全天被动陪伴。</p>
+            <p>• <strong>Plaud One（新增，重点对标）：</strong>✅ 官方已核实（2026-12-30，plaud.ai 产品 JSON）：耳机形态 AI 记录器，采用「<strong>耳机管通话/线上会议（近场）+ 充电盒管面谈（远场，MEMS 麦克风阵列，标称 16.4 ft 拾音）</strong>」双端分工架构；充电盒内置 <strong>eSIM 4G 蜂窝联网</strong>，无需手机即可云同步录音并触发 Plaud Agent 执行工作流；最长 25 小时录音 / 32 小时聆听，35–40dB ANC + 12mm 动圈，含 Starter 300 分钟/月转写额度，在售标准版 <strong>$229</strong>。（网传 Explorer 限量版 $249.99 / 2,000 台售罄：官方渠道已无在架证据，待核）与本报告耳机线产品形态<strong>直接重叠</strong>，建议单独立项深挖，官方 App 界面图已存至 plaud_one_imgs/ 目录。</p>
+            <p>• <strong>Thine：</strong>无独立硬件路线，完全基于 iPhone / Apple Watch / Mac 生态采集上下文，轻资产但受系统后台权限限制。（⚠️ 暂无法在线核实，建议人工复核）</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 5. Actionable Blueprint for Earbuds Line -->
+    <section id="blueprint" class="space-y-6">
+      <div class="space-y-2 max-w-3xl">
+        <div class="text-xs font-bold uppercase tracking-wider text-indigo-600">Actionable Blueprint</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">耳机线产品中文 UI 落地融合建议</h2>
+        <p class="text-sm text-slate-600">最稳、用户一眼就能看懂的形态不是照搬某一家，而是把三家的最强长板拆解成「三层架构」组合落地：</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 relative">
+        <!-- Layer 1 -->
+        <div class="bg-white rounded-2xl border-2 border-omi-200 p-6 shadow-card space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-omi-50 text-omi-700 text-xs font-bold">第一层 · 骨架层</span>
+            <span class="text-xs font-semibold text-slate-400">抄 Omi</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">每晚一屏回顾 + 时间线切片</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            用 <strong>Daily Recap</strong> 承接全天价值感，下面按时间顺序切分成独立对话卡片，避免“一篇 5000 字长日记”带来的阅读窒息感。
+          </p>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="bg-white rounded-2xl border-2 border-legend-200 p-6 shadow-card space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-legend-50 text-legend-700 text-xs font-bold">第二层 · 信任层</span>
+            <span class="text-xs font-semibold text-slate-400">抄 Legend One</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">原话溯源 + 一键审批防误报</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            每条 AI 提取的待办或日程都附带<strong>「原话引用」</strong>（如“周四六点前发原型”），并提供【确认 / 编辑 / 忽略】按钮，极大降低 AI 幻觉带来的不信任感。
+          </p>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="bg-white rounded-2xl border-2 border-fieldy-200 p-6 shadow-card space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-lg bg-fieldy-50 text-fieldy-700 text-xs font-bold">第三层 · 降噪层</span>
+            <span class="text-xs font-semibold text-slate-400">抄 Fieldy</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">分级展开，正式会议才出长纪要</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            普通工位闲聊/通勤闪念只给轻量<strong>一句话卡片</strong>；仅正式长会议允许点开后按需切换「多模板长纪要 + 可折叠逐字稿」。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Data Verification Notes -->
+    <section id="verification" class="space-y-5">
+      <div class="space-y-2 max-w-3xl">
+        <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Data Verification Log</div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">数据核实说明（2026-12-30 在线复核）</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">本报告关键数据已于 2026 年 12 月 30 日逐项复核。核实通道：各官网定价页 / Shopify 产品 JSON 接口 / Apple iTunes Search API / 维基百科引用的 CNBC 报道。因搜索 API 故障与企业网络代理限制，部分数据暂无法在线核验，已在正文以 ⚠️ 标注。</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-emerald-200/80 shadow-card p-5 space-y-3">
+          <div class="text-sm font-bold text-emerald-800">✅ 已核实（与官方源一致）</div>
+          <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+            <li>• <strong>Omi</strong>：$129 设备价、腕带 $29.99、双麦、2–3 天续航、离线同步、Brain Map / Daily Recap / MCP、开源 + 本地运行（<a href="https://www.omi.me/pages/pricing" target="_blank" rel="noopener" class="text-omi-600 hover:underline">omi.me 定价页</a>）</li>
+            <li>• <strong>Legend One</strong>：$499 含首年、$499/年同价续费、三麦+说话人分离、150+ 语言、2 天连续/5 天待机、不存不回放原音、Halo 灯标配（<a href="https://legendmemory.ai/products/legend-one.json" target="_blank" rel="noopener" class="text-legend-600 hover:underline">官方产品 JSON</a>）</li>
+            <li>• <strong>Bee Frontier</strong>：$74.99、40+ 语言、IP67、7 天+续航、一键启停、内存处理即删；Pro $99.99/年（<a href="https://bee.computer/products/frontier" target="_blank" rel="noopener" class="text-bee-600 hover:underline">bee.computer</a>）</li>
+            <li>• <strong>收购事件</strong>：Limitless → Meta（2025-12-05，CNBC）；Bee → Amazon（2025-09-04 完成交割）</li>
+            <li>• <strong>Plaud NotePin S</strong>：$179、112 语言、300 分钟/月 Starter、20 小时录音（<a href="https://www.plaud.ai/products/plaud-notepin-s.json" target="_blank" rel="noopener" class="text-slate-700 hover:underline">官方产品 JSON</a>）</li>
+            <li>• <strong>Plaud One</strong>：$229 标准版在售、eSIM 4G 独立联网、双端录音（耳机+充电盒）、16.4 ft 拾音、25h 录音；官方 App 界面截图 10 张已下载至本地 plaud_one_imgs/ 供 UI 定版参考（<a href="https://www.plaud.ai/products/plaud-one.json" target="_blank" rel="noopener" class="text-slate-700 hover:underline">官方产品 JSON</a>）</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl border border-amber-200/80 shadow-card p-5 space-y-3">
+          <div class="text-sm font-bold text-amber-800">⚠️ 已修正或待人工复核</div>
+          <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+            <li>• <strong>Omi 订阅</strong>：原「30次/月问答 + Pro 1,000次/月」无官方出处，已改为官方口径「免费版（转写/回顾/待办）+ Pro $29.99/月 或 $269/年」；官网首页另展示促销价 $109。</li>
+            <li>• <strong>Omi Glass</strong>：官网当前产品线未在售，已改注为早期开发者套件。</li>
+            <li>• <strong>Legend One</strong>：「3D 传感三麦」「可选 Halo Light」已按官方规格修正；Personal Orbit 扬声器/触觉震动及 Agent 联动细节暂无法在线核验。</li>
+            <li>• <strong>Fieldy</strong>：免费 150 分/月、$169/年、Fieldy 3 硬件规格（7 天续航/IP65/6 小时上限）、HIPAA BAA 条款均无法在线核验（官网为动态渲染页面，企业网络受限），建议以官网登录后页面或联系销售复核。</li>
+            <li>• <strong>Thine</strong>：未找到可核实的公开信源，建议人工复核。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>《2026 Always-On AI 随身硬件与 App UI 竞品深度调研报告》 · 仅供产品与设计团队内部参考</div>
+      <div>基准日期：2026年12月30日</div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Never use alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 max-w-[90vw] text-center">
+  </div>
+
+  <script>
+    // Toast utility
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // View mode switching (Grid vs Single)
+    let currentSingleBrand = 'omi';
+    function setSimMode(mode) {
+      const container = document.getElementById('phones-container');
+      const tabs = document.getElementById('single-tabs');
+      const btnGrid = document.getElementById('btn-grid-mode');
+      const btnSingle = document.getElementById('btn-single-mode');
+      const shells = document.querySelectorAll('.phone-shell');
+
+      if (mode === 'grid') {
+        container.classList.remove('single-mode-active', 'flex', 'justify-center');
+        container.classList.add('grid', 'grid-cols-1', 'md:grid-cols-2', 'xl:grid-cols-4');
+        tabs.classList.add('hidden');
+        shells.forEach(s => s.classList.remove('hidden'));
+        btnGrid.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-900 shadow-xs';
+        btnSingle.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+      } else {
+        container.classList.remove('grid', 'grid-cols-1', 'md:grid-cols-2', 'xl:grid-cols-4');
+        container.classList.add('single-mode-active', 'flex', 'justify-center');
+        tabs.classList.remove('hidden');
+        btnSingle.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-white text-slate-900 shadow-xs';
+        btnGrid.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+        selectSinglePhone(currentSingleBrand);
+      }
+    }
+
+    function selectSinglePhone(brand) {
+      currentSingleBrand = brand;
+      const shells = document.querySelectorAll('.phone-shell');
+      shells.forEach(s => {
+        if (s.id === 'shell-' + brand) {
+          s.classList.remove('hidden');
+        } else {
+          s.classList.add('hidden');
+        }
+      });
+      const tabColors = {
+        omi: 'bg-omi-600 text-white border-omi-600',
+        fieldy: 'bg-fieldy-600 text-white border-fieldy-600',
+        legend: 'bg-legend-600 text-white border-legend-600',
+        bee: 'bg-bee-600 text-white border-bee-600',
+      };
+      document.querySelectorAll('.single-tab-btn').forEach(btn => {
+        const t = btn.getAttribute('data-tab');
+        if (t === brand) {
+          btn.className = 'single-tab-btn px-4 py-2 rounded-xl text-xs font-semibold border transition shadow-xs ' + tabColors[t];
+        } else {
+          btn.className = 'single-tab-btn px-4 py-2 rounded-xl text-xs font-semibold border transition bg-white text-slate-700 border-slate-200 hover:bg-slate-50';
+        }
+      });
+    }
+
+    // Omi Interactions
+    function updateOmiTaskCount() {
+      const all = document.querySelectorAll('.omi-task');
+      const checked = document.querySelectorAll('.omi-task:checked').length;
+      document.getElementById('omi-task-count').textContent = `${checked}/${all.length} 已完成`;
+    }
+    function toggleOmiBrainMap(show) {
+      const el = document.getElementById('omi-brain-map');
+      if (show) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    }
+
+    // Fieldy Interactions
+    const fieldyTemplates = {
+      meeting: `
+        <div>
+          <div class="font-bold text-slate-900 mb-1">● 关键结论</div>
+          <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-600">
+            <li>放弃全天单篇长纪要，改用双层结构</li>
+            <li>默认转写后删除原始音频</li>
+          </ol>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900 mb-1">● 行动项</div>
+          <ul class="space-y-1 text-[11px] text-slate-600">
+            <li>• <strong>我：</strong>周四 18:00 前发原型给王总</li>
+            <li>• <strong>老李：</strong>周五前反馈切片延迟评估</li>
+          </ul>
+        </div>
+      `,
+      sales: `
+        <div>
+          <div class="font-bold text-slate-900 mb-1">● 客户/内部关键诉求</div>
+          <p class="text-[11px] text-slate-600">核心决策人关注低噪音阅读体验与隐私合规（不存原音）。</p>
+        </div>
+        <div>
+          <div class="font-bold text-slate-900 mb-1">● 下一步跟进 (Next Steps)</div>
+          <p class="text-[11px] text-slate-600">周四 18:00 前发出可交互原型，预约周五二次评审。</p>
+        </div>
+      `,
+      medical: `
+        <div>
+          <div class="font-bold text-slate-900 mb-1">● SOAP 脱敏模板示例</div>
+          <p class="text-[11px] text-slate-600"><strong>S (主观描述)：</strong>用户反馈全天长摘要存在信息过载。<br><strong>O (客观记录)：</strong>本次讨论时长 42 分钟，3 人参与。<br><strong>P (计划)：</strong>执行双层架构方案并清理原始音频。</p>
+        </div>
+      `,
+      standup: `
+        <div>
+          <div class="font-bold text-slate-900 mb-1">● 每日站会同步</div>
+          <ul class="space-y-1 text-[11px] text-slate-600">
+            <li>• <strong>已完成：</strong>Always-on 方案架构定稿</li>
+            <li>• <strong>进行中：</strong>双轨分离测试集评估（老李）</li>
+            <li>• <strong>阻塞项：</strong>暂无</li>
+          </ul>
+        </div>
+      `
+    };
+
+    function openFieldyDetail() {
+      document.getElementById('fieldy-home-view').classList.add('hidden');
+      document.getElementById('fieldy-detail-view').classList.remove('hidden');
+      updateFieldyTemplate();
+    }
+    function closeFieldyDetail() {
+      document.getElementById('fieldy-detail-view').classList.add('hidden');
+      document.getElementById('fieldy-home-view').classList.remove('hidden');
+    }
+    function switchFieldyTab(tab) {
+      const btnSum = document.getElementById('fieldy-tab-summary');
+      const btnTrans = document.getElementById('fieldy-tab-transcript');
+      const paneSum = document.getElementById('fieldy-pane-summary');
+      const paneTrans = document.getElementById('fieldy-pane-transcript');
+
+      if (tab === 'summary') {
+        btnSum.className = 'py-1 rounded-md bg-white text-fieldy-700 shadow-xs transition';
+        btnTrans.className = 'py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
+        paneSum.classList.remove('hidden');
+        paneTrans.classList.add('hidden');
+      } else {
+        btnTrans.className = 'py-1 rounded-md bg-white text-fieldy-700 shadow-xs transition';
+        btnSum.className = 'py-1 rounded-md text-slate-500 hover:text-slate-800 transition';
+        paneTrans.classList.remove('hidden');
+        paneSum.classList.add('hidden');
+      }
+    }
+    function updateFieldyTemplate() {
+      const val = document.getElementById('fieldy-template-select').value;
+      document.getElementById('fieldy-summary-content').innerHTML = fieldyTemplates[val];
+    }
+    function toggleFieldyFold() {
+      const body = document.getElementById('fieldy-fold-body');
+      const label = document.getElementById('fieldy-fold-label');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      label.textContent = isHidden ? '▾ 收起完整逐字稿 (已区分说话人)' : '▸ 展开完整逐字稿 (已区分说话人)';
+    }
+
+    // Legend One Interactions
+    function handleLegendAction(id, action) {
+      const card = document.getElementById('legend-draft-' + id);
+      const status = document.getElementById('legend-status-' + id);
+      const actions = document.getElementById('legend-actions-' + id);
+
+      if (action === 'sent') {
+        status.textContent = '✓ 已发送';
+        status.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700';
+        actions.innerHTML = '<div class="text-[11px] font-medium text-emerald-700 py-1">邮件已通过 Gmail 发送给王总</div>';
+        card.classList.replace('border-legend-200', 'border-emerald-200');
+        showToast('已确认发送 Gmail 草稿');
+      } else if (action === 'added') {
+        status.textContent = '✓ 已添加';
+        status.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700';
+        actions.innerHTML = '<div class="text-[11px] font-medium text-emerald-700 py-1">已写入日历：周五 12:00</div>';
+        card.classList.replace('border-slate-200/80', 'border-emerald-200');
+        showToast('已添加日历日程');
+      } else {
+        card.classList.add('opacity-40');
+        status.textContent = '已忽略';
+        status.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500';
+        actions.innerHTML = '<div class="text-[11px] text-slate-400 py-1">已移除该草稿建议</div>';
+      }
+    }
+
+    // Bee Interactions
+    function confirmBeeTodo(id) {
+      const text = document.getElementById('bee-todo-text-' + id);
+      const btn = document.getElementById('bee-todo-btn-' + id);
+      text.textContent = text.textContent.replace('○', '●');
+      text.classList.add('line-through', 'text-slate-400');
+      btn.textContent = '已采纳';
+      btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-bold shrink-0';
+      btn.disabled = true;
+      showToast('Bee 已将该建议加入你的个人待办');
+    }
+
+    // Init default template content
+    window.addEventListener('DOMContentLoaded', () => {
+      updateFieldyTemplate();
+    });
+  </script>
+</body>
+</html>
